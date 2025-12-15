@@ -17,6 +17,19 @@ function Post({ post, onDelete, onEdit }) {
     const [commentAvatars, setCommentAvatars] = useState({});
 
 
+    const [likers, setLikers] = useState([]); // Array<User> von PostsApi.likeUsers
+// Namen schön formatieren:
+    const likeTitle = useMemo(() => {
+        const names = (likers || [])
+            .map(u => u?.username || u?.name || u?.email || `User${u?.id ?? ""}`)
+            .filter(Boolean);
+        if (names.length === 0) return isLiked ? "Unlike" : "Like";
+        const shown = names.slice(0, 6).join(", ");
+        const more = names.length > 6 ? ` +${names.length - 6} more` : "";
+        return `Liked by ${shown}${more}`;
+    }, [likers, isLiked]);
+
+
 
   // ----- keep editForm in sync with the incoming post -----
   const [isEditingPost, setIsEditingPost] = useState(false);
@@ -159,9 +172,9 @@ function Post({ post, onDelete, onEdit }) {
 
         if (!post?.id || !currentUser?.id)
         {
-            alert("...")
-            console.log(post.id , " ......: post id and current user id : "  , currentUser?.id );
-            console.log(!post.id  );
+         //   alert("...")
+           // console.log(post.id , " ......: post id and current user id : "  , currentUser?.id );
+           // console.log(!post.id  );
 
             return; // warten, bis beides da ist
         }
@@ -185,6 +198,7 @@ function Post({ post, onDelete, onEdit }) {
                     : false;
                 console.log("liked" , liked);
                 setIsLiked(liked);
+                setLikers(Array.isArray(usersRes?.data) ? usersRes.data : []);
 
                 // aktueller Count
                 const cnt =
@@ -231,6 +245,11 @@ function Post({ post, onDelete, onEdit }) {
             const serverCount =
                 typeof data === "number" ? data : (data?.count ?? null);
             if (serverCount !== null) setLikeCount(serverCount);
+            // Liker-Liste aktualisieren (für Tooltip)
+                try {
+                  const usersRes2 = await PostsApi.likeUsers(post.id);
+                  setLikers(Array.isArray(usersRes2?.data) ? usersRes2.data : []);
+                } catch {}
 
         } catch (e) {
             // Rollback bei Fehler
@@ -474,13 +493,13 @@ function Post({ post, onDelete, onEdit }) {
         <div className="postBottom">
           <div className="postBottomLeft">
             <div className="shareOptions">
-                <div className="shareOption" onClick={!likeBusy ? toggleLike : undefined} title={isLiked ? "Unlike" : "Like"}>
+                <div className="shareOption" onClick={!likeBusy ? toggleLike : undefined} title={likeTitle}      aria-label={likeTitle}>
                     {isLiked ? (
-                        <Favorite className="shareIcon liked" />
+                        <Favorite className="shareIcon liked" titleAccess={likeTitle} />
                     ) : (
-                        <FavoriteBorder className="shareIcon" />
+                        <FavoriteBorder className="shareIcon"   titleAccess={likeTitle} />
                     )}
-                    <span className="shareOptionText">{isLiked ? "Unlike" : "Like"}</span>
+                    <span className="shareOptionText" title={likeTitle}>{isLiked ? "Unlike" : "Like"}</span>
                 </div>
                 <div className="shareOption">
                 <Comment

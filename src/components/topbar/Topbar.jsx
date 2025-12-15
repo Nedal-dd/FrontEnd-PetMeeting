@@ -53,8 +53,7 @@ export default function Topbar({
             return next;
         });
 
-    const notifIdOf = (n) =>
-        n?.id ?? n?.notificationId ?? n?.uuid ?? n?._id ?? null;
+    const notifIdOf = (n) =>  n?.id ?? n?.notificationId ?? n?.uuid ?? n?._id ?? null;
 
     // === Profilbild laden ===
     useEffect(() => {
@@ -91,6 +90,8 @@ export default function Topbar({
 
 
     useEffect(() => {
+       // alert("funktirtiooooniert");
+       // console.log(query.trim());
         if (!query?.trim()) {
             setResults([]);
             return;
@@ -99,7 +100,9 @@ export default function Topbar({
         const t = setTimeout(async () => {
             try {
                 const { data } = await UsersApi.search(query.trim());
+                console.log("raw", data);
                 const raw = data || [];
+
 
                 const enriched = await Promise.all(
                     raw.map(async (u) => {
@@ -787,7 +790,8 @@ export default function Topbar({
                     </div>
                 )}
 
-                <img src={profilePicUrl} alt="Profile" className="topbarImg" />
+                <img src={profilePicUrl} alt="Profile" className="topbarImg"
+                     onError={(e) => { if (e.currentTarget.src !== DEFAULT_AVATAR_URL) {  e.currentTarget.src = DEFAULT_AVATAR_URL; } }} />
             </div>
         </div>
     );

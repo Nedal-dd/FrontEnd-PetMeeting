@@ -262,6 +262,7 @@ export default function Sidebar() {
                     )}
                 </ul>
 
+
                 {showChatBox && (
                     <ChatPopup
                         friends={friends}

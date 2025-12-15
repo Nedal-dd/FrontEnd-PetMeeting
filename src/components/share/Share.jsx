@@ -117,7 +117,9 @@ export default function Share({ addPost }) {
     <div className="share">
       <div className="shareWrapper">
         <div className="shareTop">
-          <img className="shareProfileImg" src={profilePicUrl} alt="Profile"
+          <img className="shareProfileImg" src={profilePicUrl } alt="Profile"
+               onError={(e) => { if (e.currentTarget.src !== DEFAULT_AVATAR_URL) {  e.currentTarget.src = DEFAULT_AVATAR_URL; } }}
+
           />
           <input
             placeholder="What's on your mind?"

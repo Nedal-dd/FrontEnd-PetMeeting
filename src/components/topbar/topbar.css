@@ -206,7 +206,9 @@
   margin-top: 6px; max-height: 320px; overflow: auto; z-index: 50;
 }
 .searchItem { display: flex; gap: 10px; padding: 10px; text-decoration: none; }
-.searchItem:hover { background: #2a2a2a; }
+
+.searchItem:hover { background:whitesmoke }
+
 .searchAvatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
 .searchName { font-weight: 600; }
 .searchUsername, .muted { opacity: 0.7; font-size: 12px; }
@@ -215,4 +217,4 @@
   width: 100%; padding: 10px; border: none; background: transparent;
   cursor: pointer; text-align: left; opacity: .8;
 }
-.searchSeeAll:hover { background:#2a2a2a; opacity: 1; }
+.searchSeeAll:hover { background:whitesmoke; opacity: 1; }

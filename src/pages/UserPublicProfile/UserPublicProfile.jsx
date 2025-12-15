@@ -27,6 +27,7 @@ export default function UserPublicProfile() {
 
     const { id } = useParams();
 
+
     const [me, setMe] = useState(null);
     const [user, setUser] = useState(null);
     const [profile, setProfile] = useState(null);
@@ -53,6 +54,7 @@ export default function UserPublicProfile() {
         let abort = false;
         (async () => {
             try {
+                alert(id);
                 setLoading(true);
                 setError("");
 
@@ -67,7 +69,9 @@ export default function UserPublicProfile() {
 
                 // Profil (tolerant gg. 404)
                 try {
+
                     const { data: prof } = await ProfileApi.getByUserId(id);
+                    alert( prof );
                     if (!abort) setProfile(prof);
                 } catch {
                     if (!abort) setProfile(null);
@@ -98,16 +102,17 @@ export default function UserPublicProfile() {
                             setIAmRequester(false);
                        }
                  }
-
-
             finally {
                 if (!abort) setLoading(false);
+                alert(id);
             }
         })();
         return () => {
             abort = true;
         };
+
     }, [id]);
+
 
     // Add Friend
     const handleAddFriend = async () => {
